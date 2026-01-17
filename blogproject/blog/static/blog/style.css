@@ -1,0 +1,295 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #ffffff;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #1f1f1f;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.navbar h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.navbar p {
+    font-size: 16px;
+    color: #ccc;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* SEARCH */
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.search-box button {
+    padding: 10px 16px;
+    background: #1f1f1f;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #333;
+}
+
+/* CATEGORIES */
+.categories {
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.categories a {
+    margin-right: 10px;
+    text-decoration: none;
+    color: #1f1f1f;
+    font-weight: 500;
+}
+
+.categories a:hover {
+    text-decoration: underline;
+}
+
+/* POST CARD */
+.post {
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.post-title a {
+    text-decoration: none;
+    color: #1f1f1f;
+}
+
+.post-title a:hover {
+    text-decoration: underline;
+}
+
+.post-meta {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.post-image {
+    width: 100%;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.post-excerpt {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* READ MORE */
+.read-more {
+    text-decoration: none;
+    font-weight: bold;
+    color: #1f1f1f;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* EMPTY STATE */
+.no-posts {
+    text-align: center;
+    color: #777;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #777;
+}
+/* POST DETAIL PAGE */
+.post-detail {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.post-detail-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #1f1f1f;
+}
+
+.post-detail-image {
+    width: 100%;
+    margin: 25px 0;
+    border-radius: 8px;
+}
+
+.post-detail-content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #1f1f1f;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+.post-image {
+    margin: 15px 0;
+}
+
+.post-image img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.auth-links {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.auth-links span {
+    margin-right: 10px;
+    color: #ddd;
+}
+
+/* Login & Logout buttons (works for <a> and <button>) */
+/* Navbar Login & Logout buttons */
+.login-btn,
+.logout-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #1f2933;
+    color: #ffffff !important;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.login-btn:hover,
+.logout-btn:hover {
+    background: #374151;
+    transform: translateY(-1px);
+}
+
+
+.login-btn:hover,
+.logout-btn:hover {
+    text-decoration: underline;
+}
+
+/* Login Page */
+.post-card {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.post-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.post-card input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Login button */
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #1f2933;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #111827;
+}
+
+.likes {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.like-btn:hover {
+    text-decoration: underline;
+}
+
+.like-count {
+    font-size: 13px;
+    color: #555;
+}

@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Personal Blog</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+
+   <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="nav-content">
+            <div>
+                <h1>My Personal Blog</h1>
+                <p>Sharing thoughts, ideas, and experiences</p>
+            </div>
+
+            <div class="auth-links">
+                {% if user.is_authenticated %}
+                    <span>Hi, {{ user.username }}</span>
+
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="login-btn">Login</a>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- SEARCH BAR -->
+        <div class="search-box">
+            <form method="get">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search blog posts..."
+                    value="{{ request.GET.q }}"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- CATEGORY FILTER -->
+        <div class="categories">
+            <strong>Categories:</strong>
+            {% for cat in categories %}
+                <a href="/?category={{ cat.name }}">{{ cat.name }}</a>
+            {% endfor %}
+            <a href="/">All</a>
+        </div>
+
+        <!-- BLOG POSTS -->
+        {% for post in posts %}
+            <article class="post">
+
+                <h2 class="post-title">
+                    <a href="{% url 'post_detail' post.id %}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+
+                <div class="post-meta">
+                    {{ post.created_at }}
+                </div>
+
+                {% if post.image %}
+                    <div class="post-image">
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                    </div>
+                {% endif %}
+
+
+                <p class="post-excerpt">
+                    {{ post.content|truncatewords:35 }}
+                </p>
+
+                <a
+                    href="{% url 'post_detail' post.id %}"
+                    class="read-more"
+                >
+                    Read more →
+                </a>
+
+                <div class="likes">
+                    {% if user.is_authenticated %}
+                        <button
+                            class="like-btn"
+                            data-post-id="{{ post.id }}"
+        >
+                            {% if post.id in liked_posts %}
+                                ❤️ Unlike
+                            {% else %}
+                                🤍 Like
+                            {% endif %}
+                        </button>
+                    {% else %}
+                        <small><a href="{% url 'login' %}">Login to like</a></small>
+                    {% endif %}
+
+                    <span class="like-count" id="like-count-{{ post.id }}">
+                        {{ post.like_set.count }} likes
+                    </span>
+                </div>
+
+
+            </article>
+        {% empty %}
+            <p class="no-posts">No posts available.</p>
+        {% endfor %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2025 My Personal Blog
+    </footer>
+
+<script>
+document.querySelectorAll('.like-btn').forEach(button => {
+    button.addEventListener('click', function () {
+        const postId = this.dataset.postId;
+        const csrftoken = '{{ csrf_token }}';
+
+        fetch(`/toggle-like/${postId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrftoken,
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.liked) {
+                this.innerHTML = '❤️ Unlike';
+            } else {
+                this.innerHTML = '🤍 Like';
+            }
+
+            document.getElementById(`like-count-${postId}`).innerText =
+                data.like_count + ' likes';
+        });
+    });
+});
+</script>
+
+
+</body>
+</html>
