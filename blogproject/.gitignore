@@ -1,4 +1,4 @@
-# Python
+# Python cache
 __pycache__/
 *.py[cod]
 *.pyo
@@ -10,7 +10,7 @@ venv/
 # Database
 db.sqlite3
 
-# Media files (ignore uploads but keep folder)
+# Media files (ignore uploads but keep folders)
 media/*
 !media/.gitkeep
 !media/posts/
