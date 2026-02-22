@@ -1,126 +1,125 @@
 Personal Blog Web Application (Django)
 
-Project Description
-This is a Personal Blog Web Application developed using Django as part of my final project
-for the Entri Python with Django course. The main aim of this project is to build a real,
-usable blog website that follows proper Django project structure and concepts.
+This is a Personal Blog Web Application developed using Django as part 
+of my final project for the ENTRI Python Programming with Django course. 
+The main aim of this project is to build a real, usable blog website that 
+follows proper Django project structure and concepts.
 
-In this application, blog posts are managed using the Django Admin Panel. Users can view
-blog posts, search for content, filter posts by category, and like posts. Authentication
-is implemented to handle login and logout functionality.
+Project Overview This project is a fully functional Personal Blog Web
+Application developed using Django. It was built as a complete
+end‑to‑end web application demonstrating both frontend and backend
+development skills. The application includes user authentication, full
+CRUD functionality, a like system, a comment system, profile management,
+and Django admin integration.
 
-This project demonstrates my understanding of Django fundamentals such as models, views,
-templates, URL routing, authentication, CRUD operations, and project organization.
+The goal of this project was to build a real-world, production-style
+blog platform that follows proper Django architecture and best
+practices.
 
+This application demonstrates strong understanding of: - Django Models
+and Database Relationships - Authentication & Authorization - CRUD
+Operations - Template Rendering - URL Routing - Static & Media File
+Handling - AJAX (Like System) - Clean UI/UX Design - Project Structuring
+and Organization
 
-Features
-- User authentication (Login and Logout)
-- Django Admin Panel for managing blog posts
-- Create, update, and delete blog posts (CRUD)
-- Blog post listing and detailed view
-- Image upload support for blog posts
-- Like system for blog posts
-- Search functionality
-- Category-based filtering
-- Clean and responsive user interface
-- Proper project structure following Django standards
+Core Features
 
+User Authentication System - User Registration (Sign Up) - Login &
+Logout - Authentication-based access control - Protected routes for
+editing and deleting content
 
-Tech Stack
-Backend  : Python, Django
-Frontend : HTML, CSS
-Database : SQLite (for development)
-Tools    : Git, GitHub
+Blog Post Management (Full CRUD) - Create new blog posts - Edit existing
+posts - Delete posts with confirmation dialog - Upload featured images -
+Category selection for posts - View all posts on homepage - Detailed
+post view page
 
+Comments System - Add comments to posts - Edit comments (only by comment
+author) - Delete comments with confirmation - Display comment author and
+timestamp - Professionally styled comment cards
 
-Project Structure
-Personal Blog Web Application/
-├── blog/
-│   ├── migrations/
-│   ├── static/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── views.py
-│   ├── urls.py
-│   └── apps.py
-├── blogproject/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-├── media/
-│   ├── posts/
-│   └── .gitkeep
-├── screenshots/
-├── manage.py
-├── requirements.txt
-├── .gitignore
-└── README.txt
+Like System - Like and Unlike posts - Dynamic like count update -
+Authentication required to like - Clean button styling and interaction
+feedback
 
+User Profile Page - Profile avatar generated from username initial -
+Display user email - Member since date - Total posts count - List of
+user’s posts - Edit and delete options for own posts
+
+Search & Filtering - Search posts by keyword - Filter posts by
+category - Clean empty-state handling
+
+Admin Panel Integration - Manage posts, comments, users, and
+categories - Secure admin login - Content moderation capability
+
+Technical Stack
+
+Backend: - Python - Django
+
+Frontend: - HTML5 - CSS3
+
+Database: - SQLite (Development)
+
+Tools & Workflow: - Git - GitHub - Virtual Environment - Django Admin
 
 How to Run the Project Locally
-1. Clone the GitHub repository
-2. Navigate to the project directory
-3. Create a virtual environment:
-   python -m venv venv
 
-4. Activate the virtual environment:
-   Windows:
-   venv\Scripts\activate
+1.  Clone the repository: git clone
 
-   macOS/Linux:
-   source venv/bin/activate
+2.  Navigate into the project directory: cd project-folder
 
-5. Install required dependencies:
-   pip install -r requirements.txt
+3.  Create a virtual environment: python -m venv venv
 
-6. Apply database migrations:
-   python manage.py migrate
+4.  Activate the virtual environment: Windows: venv
 
-7. Create a superuser for admin access:
-   python manage.py createsuperuser
+    macOS/Linux: source venv/bin/activate
 
-8. Run the development server:
-   python manage.py runserver
+5.  Install dependencies: pip install -r requirements.txt
 
-9. Open the browser and go to:
-   http://127.0.0.1:8000/
+6.  Apply migrations: python manage.py migrate
 
-Admin Panel:
-http://127.0.0.1:8000/admin/
+7.  Create a superuser (for admin access): python manage.py
+    createsuperuser
 
+8.  Run the development server: python manage.py runserver
 
-Admin Usage
-The Django Admin Panel is used to manage blog posts.
-- Admin can add new posts with title, content, image, and category
-- Admin can edit or delete existing posts
-- This approach is suitable for a personal blog where the owner controls content
+9.  Open your browser and visit: http://127.0.0.1:8000/
 
-
-Notes
-- The SQLite database file is not included in the repository and will be generated after
-  running migrations.
-- Uploaded media files are ignored in GitHub. The media folder is kept using .gitkeep.
-- This project is created for academic and learning purposes.
-
-
-Course Information
-This project was developed as part of a 7-month Python Programming with Django course
-conducted by Entri.
-
+Admin Panel: http://127.0.0.1:8000/admin/
 
 Screenshots
 
-Admin Dashboard
-![Admin Dashboard](screenshots/Admin_dashboard.png)
+This project includes 26 detailed screenshots demonstrating:
 
-Home Page
-![Home Page](screenshots/Home_page.png)
+-   Sign Up Page
+-   Login Page
+-   Home Page (Before & After Login)
+-   Post Details Page
+-   Comment Section
+-   Like Functionality
+-   Add / Edit / Delete Comment
+-   Create Post
+-   Edit Post
+-   Delete Post Confirmation
+-   User Profile Page
+-   Empty State Handling
+-   Admin Login & Dashboard
 
-Blog Post Detail
-![Post Detail](screenshots/Post_details.png)
+Security & Best Practices
 
+-   Only authors can edit or delete their own posts
+-   Only comment authors can edit or delete their comments
+-   CSRF protection enabled
+-   Media files excluded from version control
+-   Database file excluded from repository
+
+Project Purpose
+
+This project was built as part of my final project for the ENTRI Python 
+Programming with Django course and it is also a practical demonstration 
+of my full-stack Django development skills. It reflects my ability to 
+design, implement, and structure a real web application following 
+industry-style development practices.
 
 Author
+
 Aaron Varghese

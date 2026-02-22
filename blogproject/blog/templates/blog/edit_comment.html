@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Comment</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+
+<div class="form-page">
+
+    <div class="form-card comment-edit-card">
+        <h2>Edit Comment</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                {{ form.content }}
+            </div>
+
+            <div class="editor-actions">
+                <button type="submit" class="primary-btn">
+                    Update Comment
+                </button>
+
+                <a href="{% url 'post_detail' form.instance.post.id %}" 
+                   class="secondary-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

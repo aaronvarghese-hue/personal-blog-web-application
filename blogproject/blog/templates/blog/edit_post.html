@@ -1,0 +1,82 @@
+{% extends "blog/base.html" %}
+{% block content %}
+
+<div class="form-page">
+    <div class="form-card post-editor-card">
+
+        <h2>Edit Post</h2>
+
+        <form method="POST" enctype="multipart/form-data" class="auth-form">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <!-- Title -->
+            <div class="form-group">
+                <label>Title</label>
+                {{ form.title }}
+            </div>
+
+            <!-- Content -->
+            <div class="form-group">
+                <label>Content</label>
+                {{ form.content }}
+            </div>
+
+            <!-- Image -->
+            <div class="form-group">
+                <label>Featured Image</label>
+
+                {% if form.instance.image %}
+
+                    <!-- Image Preview -->
+                    <img src="{{ form.instance.image.url }}"
+                        style="max-width:100%; border-radius:10px; margin-bottom:10px;">
+
+                    <!-- Current File -->
+                    <p>
+                        <strong>Currently:</strong><br>
+                        <a href="{{ form.instance.image.url }}">
+                            {{ form.instance.image.name }}
+                        </a>
+                    </p>
+
+                    <!-- Remove Checkbox -->
+                    <div class="remove-checkbox">
+                        <label for="remove_image">Remove picture:</label>
+                        <input type="checkbox" name="remove_image" id="remove_image">
+                    </div>
+                {% endif %}
+
+                <!-- Upload New Image -->
+                <div style="margin-top:15px;">
+                    <label>Change:</label>
+                    <input type="file" name="image">
+                </div>
+
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+                <label>Category</label>
+                {{ form.category }}
+            </div>
+
+            <div class="editor-actions">
+                <button type="submit" class="primary-btn">
+                    Update Post
+                </button>
+
+                <a href="{{ request.GET.next|default:'/' }}" class="secondary-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+{% endblock %}

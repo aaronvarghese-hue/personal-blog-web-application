@@ -1,20 +1,24 @@
-# Virtual environment
-venv/
-
-# Python cache
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
 
 # Database
 db.sqlite3
 
+# Media files (ignore uploads but keep folder)
+media/*
+!media/.gitkeep
+!media/posts/
+!media/posts/.gitkeep
+
 # Environment variables
 .env
 
-# VS Code
-.vscode/
-
-# media
-media/*
-
-!media/.gitkeep
+# OS files
+.DS_Store
+Thumbs.db

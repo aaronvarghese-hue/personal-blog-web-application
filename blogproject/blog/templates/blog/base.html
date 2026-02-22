@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">
+            <a href="{% url 'home' %}">My Blog</a>
+        </div>
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <span class="greeting">Hi, {{ user.username }}</span>
+
+                <a href="{% url 'create_post' %}" class="create-post-btn">
+                    Create Post
+                </a>
+
+                <a href="{% url 'user_profile' user.username %}" class="profile-btn">
+                    My Profile
+                </a>
+
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="profile-btn">Login</a>
+                <a href="{% url 'signup' %}" class="create-post-btn">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="main-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+
+</body>
+</html>

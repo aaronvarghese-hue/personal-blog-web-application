@@ -11,14 +11,32 @@
     <div class="post-card">
         <h2>Login</h2>
 
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit" class="btn">Login</button>
+
+            <div class="auth-actions">
+                <button type="submit" class="btn">
+                    Login
+                </button>
+
+                <a href="{{ request.GET.next|default:'/' }}" class="back-btn">
+                    ← Back
+                </a>
+            </div>
         </form>
 
+        
         <p style="margin-top:10px;">
-            Use admin-created credentials to login.
+            Use Username and Password to login.
         </p>
     </div>
 </div>
